@@ -1,0 +1,26 @@
+# Godot 4
+project/.godot/
+project/*.translation
+
+# Артефакты сборки C++ и SCons
+.sconsign.dblite
+compile_commands.json
+*.obj
+*.o
+*.os
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.dll
+*.so
+*.dylib
+*.a
+
+# Редакторы и ОС
+.vscode/
+.cache/
+.vs/
+*.user
+.DS_Store
+Thumbs.db
