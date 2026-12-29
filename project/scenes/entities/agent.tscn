@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://beyhbaikmnucs"]
+
+[ext_resource type="AgentStats" uid="uid://uogrmckodk2d" path="res://resources/test_agent.tres" id="1_ghj77"]
+[ext_resource type="Texture2D" uid="uid://dyj7rv67tmypr" path="res://icon.svg" id="2_y1qpy"]
+[ext_resource type="Script" uid="uid://dw3px80go448e" path="res://scripts/world/test_flashlight_aim.gd" id="3_73fv2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k87qq"]
+radius = 0.4
+height = 1.6
+
+[node name="Agent" type="AgentController" unique_id=201217853]
+stats = ExtResource("1_ghj77")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=170413256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_k87qq")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=323781009]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.8, 0)
+layers = 2
+cast_shadow = 0
+shaded = true
+texture = ExtResource("2_y1qpy")
+
+[node name="FlashlightPivot" type="Node3D" parent="." unique_id=1789835173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("3_73fv2")
+
+[node name="MainBeam" type="SpotLight3D" parent="FlashlightPivot" unique_id=541949996]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, -0.89, 0)
+light_energy = 10.0
+light_cull_mask = 4294967293
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.5
+spot_range = 10.0
+spot_attenuation = -0.35
+spot_angle = 19.43
+spot_angle_attenuation = 0.5
+
+[node name="AmbientAura" type="OmniLight3D" parent="FlashlightPivot" unique_id=1727925199]
