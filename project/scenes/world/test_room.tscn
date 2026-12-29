@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://41myl6vxrpsp"]
+
+[ext_resource type="Texture2D" uid="uid://dyj7rv67tmypr" path="res://icon.svg" id="1_hgl0x"]
+[ext_resource type="Script" uid="uid://dw3px80go448e" path="res://scripts/world/test_flashlight_aim.gd" id="2_3gt1g"]
+
+[sub_resource type="Environment" id="Environment_it3e4"]
+background_mode = 1
+background_color = Color(0.019607844, 0.019607844, 0.03137255, 1)
+background_energy_multiplier = 0.39
+ambient_light_source = 2
+ambient_light_color = Color(0.101960786, 0.11372549, 0.18039216, 1)
+ambient_light_energy = 0.51
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_it3e4"]
+albedo_color = Color(0.22745098, 0.23921569, 0.27058825, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgl0x"]
+albedo_color = Color(0.32156864, 0.29411766, 0.2784314, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gt1g"]
+albedo_color = Color(0.32156864, 0.29411766, 0.2784314, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cy37o"]
+albedo_color = Color(0.32156864, 0.29411766, 0.2784314, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytumw"]
+albedo_color = Color(0.32156864, 0.29411766, 0.2784314, 1)
+roughness = 0.85
+
+[node name="TestRoom" type="Node3D" unique_id=1749904223]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=651278747]
+environment = SubResource("Environment_it3e4")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=111965119]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 14, 14)
+projection = 1
+size = 14.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=326168031]
+
+[node name="Floor" type="CSGBox3D" parent="Geometry" unique_id=1630269085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+use_collision = true
+size = Vector3(20, 0.5, 14)
+material = SubResource("StandardMaterial3D_it3e4")
+
+[node name="WallNorth" type="CSGBox3D" parent="Geometry" unique_id=1254392754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7)
+use_collision = true
+size = Vector3(20, 3, 1)
+material = SubResource("StandardMaterial3D_hgl0x")
+
+[node name="WallSouth" type="CSGBox3D" parent="Geometry" unique_id=1271318504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 7)
+use_collision = true
+size = Vector3(20, 1.2, 1)
+material = SubResource("StandardMaterial3D_3gt1g")
+
+[node name="WallWest" type="CSGBox3D" parent="Geometry" unique_id=1374868954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 14)
+material = SubResource("StandardMaterial3D_cy37o")
+
+[node name="WallEast" type="CSGBox3D" parent="Geometry" unique_id=173627138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.5, 0)
+use_collision = true
+size = Vector3(1, 3, 14)
+material = SubResource("StandardMaterial3D_ytumw")
+
+[node name="Pillar1" type="CSGBox3D" parent="Geometry" unique_id=1745347410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.4, -1)
+use_collision = true
+size = Vector3(1.8, 2.8, 1.8)
+
+[node name="Pillar2" type="CSGBox3D" parent="Geometry" unique_id=666640812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.4, 1.5)
+use_collision = true
+size = Vector3(1.8, 2.8, 1.8)
+
+[node name="AgentPlaceholder" type="Sprite3D" parent="." unique_id=1743349171]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0.8, 0)
+shaded = true
+texture_filter = 0
+texture = ExtResource("1_hgl0x")
+
+[node name="FlashLightPivot" type="Node3D" parent="." unique_id=1876255957 node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("2_3gt1g")
+camera = NodePath("../Camera3D")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="FlashLightPivot" unique_id=1280443262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+light_color = Color(1, 0.9490196, 0.8392157, 1)
+light_energy = 16.0
+shadow_enabled = true
+spot_range = 10.734
+spot_attenuation = 1.2
+spot_angle = 29.73
+spot_angle_attenuation = 0.6
+
+[node name="AmbientAura" type="OmniLight3D" parent="FlashLightPivot" unique_id=241454340]
+light_energy = 0.35
+omni_range = 3.5
